@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: lbti-relationship-types
+    runtime: docker
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit

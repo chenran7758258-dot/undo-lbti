@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>恋爱脑体检中心 | Love Brain Type Indicator</title>
+    <meta
+      name="description"
+      content="一套 MBTI 风格的亲密关系倾向测试，看看你在投入、想象、边界和复盘上的关系类型。"
+    />
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <div class="mbti-shell" id="appShell">
+      <header class="site-header">
+        <button class="brand brand-button" id="showHomePage" type="button" aria-label="恋爱脑体检中心 首页">
+          <span class="brand-mark">LBTI</span>
+          <span>Love Brain Type Indicator</span>
+        </button>
+        <nav class="top-nav" aria-label="页面导航">
+          <button class="nav-button is-active" id="showHomePageNav" type="button">首页</button>
+          <button class="nav-button" id="showTestPage" type="button">测试</button>
+          <button class="nav-button" id="showTypesPage" type="button">类型库</button>
+          <button class="nav-button nav-button-admin" id="showAdminView" type="button">管理视角</button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="page-panel is-active" id="homePage" aria-labelledby="homeTitle">
+          <section class="hero-section">
+            <div class="hero-copy">
+              <p class="eyebrow">Love Brain Type Indicator</p>
+              <h1 id="homeTitle">恋爱脑体检中心</h1>
+              <p class="hero-subtitle">
+                一套更接近 MBTI 体验的亲密关系风格测试。它不是判断你“恋爱脑不恋爱脑”，而是帮助你看见自己在投入、想象、边界和复盘里的默认模式。
+              </p>
+              <p class="hero-credit">原作者： B站/小红书 @卡尔西法大魔王</p>
+              <div class="hero-actions">
+                <button class="primary-button" id="startLoveBrain" type="button">开始体检</button>
+                <button class="secondary-button" id="showTypesHero" type="button">先看 16 型</button>
+              </div>
+            </div>
+
+            <aside class="type-preview" aria-label="测试维度预览">
+              <p class="report-brand">四维坐标</p>
+              <div class="type-scale">
+                <span>L 投入</span>
+                <span>C 清醒</span>
+              </div>
+              <div class="type-scale">
+                <span>F 想象</span>
+                <span>D 证据</span>
+              </div>
+              <div class="type-scale">
+                <span>P 协调</span>
+                <span>B 边界</span>
+              </div>
+              <div class="type-scale">
+                <span>R 复盘</span>
+                <span>S 止损</span>
+              </div>
+            </aside>
+          </section>
+        </section>
+
+        <section class="page-panel test-page" id="testPage" aria-labelledby="testTitle">
+          <div class="test-page-hero">
+            <div class="section-head section-head-test">
+              <div>
+                <p class="eyebrow">relationship type test</p>
+                <h2 id="testTitle">LBTI 关系类型测试</h2>
+              </div>
+              <p class="section-copy">这不是判断对错，而是在记录你进入一段关系时，通常会先相信什么、顾虑什么、又会为了什么停下来。</p>
+            </div>
+            <div class="test-meta" aria-label="测试信息">
+              <span>20 道标准题</span>
+              <span>约 3 分钟</span>
+              <span>答完可加测 8 题</span>
+            </div>
+          </div>
+
+          <article class="lovebrain-intro" id="loveBrainIntro">
+            <div class="intro-copy">
+              <p class="report-brand">进入测试前</p>
+              <h3>按第一反应作答，别替自己修饰</h3>
+              <p class="subtitle">结果会给出类型代码、关系浓度、四维画像、优势、盲点和自我校准建议。越接近直觉，最后越像你。</p>
+            </div>
+            <div class="intro-notes" aria-label="作答提示">
+              <span>没有标准答案</span>
+              <span>每题只选一项</span>
+              <span>支持上一题返回</span>
+            </div>
+            <button class="primary-button" id="startLoveBrainInline" type="button">开始体检</button>
+          </article>
+
+          <section class="lovebrain-quiz is-hidden" id="loveBrainQuiz" aria-labelledby="loveBrainQuestion" aria-live="polite">
+            <div class="quiz-topline">
+              <div class="quiz-progress">
+                <span id="loveBrainProgress">第 1 / 20 题</span>
+                <span id="loveBrainMode">标准测试</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <span id="loveBrainProgressBar"></span>
+              </div>
+            </div>
+            <div class="quiz-question-wrap">
+              <p class="quiz-kicker">选择最接近你默认反应的一项</p>
+              <h2 id="loveBrainQuestion">题目加载中</h2>
+            </div>
+            <div class="quiz-options" id="loveBrainOptions"></div>
+            <div class="quiz-controls">
+              <button class="secondary-button" id="previousLoveBrain" type="button">上一题</button>
+              <button class="ghost-button" id="resetLoveBrainDuringQuiz" type="button">重新开始</button>
+            </div>
+          </section>
+
+          <article class="lovebrain-result is-hidden" id="loveBrainResult" aria-labelledby="loveBrainResultTitle">
+            <p class="report-brand">关系类型报告</p>
+            <div class="result-hero">
+              <div>
+                <p class="eyebrow">类型代码 <span id="loveBrainCode">L-F-P-R</span></p>
+                <h2 id="loveBrainResultTitle">高投入剧情型理想派</h2>
+              </div>
+              <div class="concentration-badge">
+                <span id="loveBrainConcentration">72</span>
+                <small>/100</small>
+              </div>
+            </div>
+            <p class="danger-level" id="loveBrainDangerLevel">关系浓度：间歇性清醒，偶尔掉线</p>
+
+            <section class="result-block result-summary" aria-labelledby="summaryTitle">
+              <h3 id="summaryTitle">一句话总览</h3>
+              <p id="loveBrainSummary">你会主动把关系当成完整叙事来理解，投入真诚而且速度快。</p>
+            </section>
+
+            <div class="result-grid">
+              <section class="result-block" aria-labelledby="axisTitle">
+                <h3 id="axisTitle">四维画像</h3>
+                <ul class="axis-list" id="loveBrainAxisResults"></ul>
+              </section>
+              <section class="result-block" aria-labelledby="complicationTitle">
+                <h3 id="complicationTitle">易触发模式</h3>
+                <ul class="pill-list" id="loveBrainComplications"></ul>
+              </section>
+            </div>
+
+            <div class="result-grid">
+              <section class="result-block" aria-labelledby="strengthTitle">
+                <h3 id="strengthTitle">关系优势</h3>
+                <ul class="symptom-list" id="loveBrainStrengths"></ul>
+              </section>
+              <section class="result-block" aria-labelledby="blindSpotTitle">
+                <h3 id="blindSpotTitle">可能盲点</h3>
+                <ul class="symptom-list" id="loveBrainBlindSpots"></ul>
+              </section>
+            </div>
+
+            <section class="result-block" aria-labelledby="symptomTitle">
+              <h3 id="symptomTitle">类型说明</h3>
+              <ul class="symptom-list" id="loveBrainSymptoms"></ul>
+            </section>
+
+            <section class="result-block" aria-labelledby="triggerTitle">
+              <h3 id="triggerTitle">你最容易上头的时候</h3>
+              <ul class="symptom-list" id="loveBrainTriggers"><li>当对方突然变热情的时候，你很容易提前把关系想得更近一点。</li></ul>
+            </section>
+
+            <section class="result-block result-prescription" aria-labelledby="adviceTitle">
+              <h3 id="adviceTitle">给你的提醒</h3>
+              <p id="loveBrainAdvice">你不是不能心动，你只是太容易在刚心动的时候，就先把后面的剧情也一起相信了。</p>
+            </section>
+
+            <section class="result-block" aria-labelledby="tasksTitle">
+              <h3 id="tasksTitle">今天先练这个</h3>
+              <ol class="task-list" id="loveBrainTasks"></ol>
+            </section>
+
+            <div class="lovebrain-actions">
+              <button class="secondary-button" id="extendLoveBrain" type="button">我要测得更准一点</button>
+              <button class="secondary-button" id="restartLoveBrain" type="button">重新体检</button>
+            </div>
+          </article>
+
+          <p class="status-line" id="loveBrainStatus" role="status"></p>
+        </section>
+
+        <section class="page-panel" id="typesPage" aria-labelledby="typesTitle">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">16 relationship types</p>
+              <h2 id="typesTitle">16 种关系类型</h2>
+            </div>
+            <p class="section-copy">从高投入到强边界，从想象派到证据派，每种类型都只是一种倾向，不是标签审判。</p>
+          </div>
+          <div class="type-grid">
+            <span>L-F-P-R 高投入剧情型理想派</span>
+            <span>L-F-P-S 快速心动型体验派</span>
+            <span>L-F-B-R 外冷内演型观察者</span>
+            <span>L-F-B-S 克制心动型自由派</span>
+            <span>L-D-P-R 高共情照顾型</span>
+            <span>L-D-P-S 温和靠近型协调者</span>
+            <span>L-D-B-R 清醒投入型下注者</span>
+            <span>L-D-B-S 可控心动型玩家</span>
+            <span>C-F-P-R 旧糖回味型收藏家</span>
+            <span>C-F-P-S 温柔戒断型</span>
+            <span>C-F-B-R 细节审计型恋人</span>
+            <span>C-F-B-S 氛围质检型观察员</span>
+            <span>C-D-P-R 责任感过载型</span>
+            <span>C-D-P-S 理性心软型</span>
+            <span>C-D-B-R 关系复盘型分析师</span>
+            <span>C-D-B-S 独立边界型防火墙</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <aside class="admin-drawer is-hidden" id="adminDrawer" aria-labelledby="adminTitle">
+      <div class="admin-card">
+        <div class="admin-head">
+          <div>
+            <p class="eyebrow">admin view</p>
+            <h2 id="adminTitle">管理视角</h2>
+          </div>
+          <button class="ghost-button" id="closeAdminView" type="button">关闭</button>
+        </div>
+        <div class="admin-metrics">
+          <article>
+            <p>页面访问量</p>
+            <strong id="adminPageViews">0</strong>
+          </article>
+          <article>
+            <p>完整完成次数</p>
+            <strong id="adminCompletedReports">0</strong>
+          </article>
+        </div>
+      </div>
+    </aside>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
