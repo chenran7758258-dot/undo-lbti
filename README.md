@@ -46,12 +46,18 @@ When the first deploy finishes, open the generated `https://<service>.onrender.c
 
 ### 3. Enable continuous deployment
 
-This repo configures Render with `autoDeployTrigger: commit`, so every push to the connected branch triggers a new deploy automatically.
+This repo includes GitHub Actions CI in `.github/workflows/ci.yml` and configures Render with `autoDeployTrigger: checksPass`.
 
-If you later want deploys to wait for CI checks, change `render.yaml` to use:
+That means the flow is:
+
+1. push to `main`
+2. GitHub Actions runs `go test ./...`
+3. Render deploys only after checks pass
+
+If you want Render to deploy immediately on every commit instead, change `render.yaml` to:
 
 ```yaml
-autoDeployTrigger: checksPass
+autoDeployTrigger: commit
 ```
 
 ### 4. Add a shareable custom domain
